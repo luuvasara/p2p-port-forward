@@ -124,7 +124,8 @@ fi
     fi
     if [[ -n "$MESSAGE" ]]; then
         echo "WARNING: $MESSAGE" | tee -a "$LOGFILE"
-        /usr/local/emhttp/webGui/scripts/notify -e "p2p-port-forward" -s "p2p-port-forward: $TITLE" -d "$MESSAGE" -i "warning" &>/dev/null
+        # notify waits for the email and agent scripts, so one that hangs must not keep the script from going on
+        timeout 30 /usr/local/emhttp/webGui/scripts/notify -e "p2p-port-forward" -s "p2p-port-forward: $TITLE" -d "$MESSAGE" -i "warning" &>/dev/null
     fi
 
     # The lock means no other copy runs for this container, so any rule with this script's tag is left over
