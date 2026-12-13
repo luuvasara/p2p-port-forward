@@ -158,7 +158,7 @@ The script depends on how Unraid's Docker sets up its firewall chains: v0.4.0 ad
 | `natpmpc` | libnatpmp 20230423 from Alpine 3.24 (installed by the script) |
 | VPN | ProtonVPN WireGuard config with NAT-PMP |
 
-To keep a working setup working, set the container's **Repository** to a tested tag instead of `latest`, and update Unraid and the image when a new combination has been confirmed. If it works for you on another release, open an issue with the version line from the start of the log so it can be added. Until then, you can add the release to `TESTED_UNRAID` (for example `TESTED_UNRAID="7.4.0 7.4.1 7.5.0"`) to stop the warning.
+To keep a working setup working, set the container's **Repository** to a tested tag instead of `latest`, and update Unraid and the image when a new combination has been confirmed. If it works for you on another release, open an issue with the version line from the start of the log so it can be added. Until then, you can add the release to `TESTED_UNRAID` (for example `TESTED_UNRAID="7.4.0 7.4.1 7.5.0"`) to stop the warning. This doesn't work for betas and release candidates: they always warn, and `TESTED_UNRAID` only accepts release numbers such as `7.5.0`.
 
 ---
 
@@ -204,7 +204,7 @@ The tunnel this script uses is an outgoing VPN for containers. It is not a way t
 - Removes its firewall rules when it is aborted (including with User Scripts' Abort button), and while the container is stopped or being recreated, so a new container that gets the same IP address doesn't receive the forwarded traffic.
 - Removes rules left over from an earlier run (or from v0.4.0) when it starts.
 - Deletes its rules by their full rule instead of by line number, so two copies of the script (one per container) clearing at the same moment can't delete each other's rules or Docker's.
-- Requires Unraid 7.4 or later. Logs the Unraid, Docker and iptables versions at start, and shows a warning notification on releases below 7.4 and on releases newer than the newest tested one. New setting: `TESTED_UNRAID`.
+- Requires Unraid 7.4 or later. Logs the Unraid, Docker and iptables versions at start, and shows a warning notification on releases below 7.4, on releases newer than the newest tested one, and on betas and release candidates. New setting: `TESTED_UNRAID`.
 - README: the `--dns` step, VPN Manager's name rules, tested versions, a short comparison with Gluetun, and remote access options.
 
 ### v0.4.0
