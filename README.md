@@ -48,8 +48,8 @@ Maintained by [sombreserotonin](https://github.com/sombreserotonin), with thanks
 ### Step 3: Put the torrent container on the tunnel
 
 1. In the **Docker** tab, edit your torrent container.
-2. Set **Network Type** to `Custom: wg0` (or your tunnel's name). Keep the torrent port mapped as `6881` (or match `LISTENING_PORT` in the script), and apply.
-3. Switch to **Advanced View** and add `--dns=10.2.0.1` to **Extra Parameters**. The import leaves out the `DNS` line of Proton's file, so without this the container's DNS lookups go to your normal DNS server outside the tunnel, and `apk` may be unable to install `natpmpc` ([#10](https://github.com/sombreserotonin/p2p-port-forward/issues/10)). `10.2.0.1` is Proton's DNS server inside the tunnel. Unraid's guide has the same step: https://docs.unraid.net/unraid-os/system-administration/secure-your-server/secure-your-outgoing-comms/
+2. Set **Network Type** to `Custom: wg0` (or your tunnel's name). Keep the torrent port mapped as `6881` (or match `LISTENING_PORT` in the script).
+3. Switch to **Advanced View** and add `--dns=10.2.0.1` to **Extra Parameters**. The import leaves out the `DNS` line of Proton's file, so without this the container's DNS lookups go to your normal DNS server outside the tunnel, and `apk` may be unable to install `natpmpc` ([#10](https://github.com/sombreserotonin/p2p-port-forward/issues/10)). `10.2.0.1` is Proton's DNS server inside the tunnel. Unraid's guide has the same step: https://docs.unraid.net/unraid-os/system-administration/secure-your-server/secure-your-outgoing-comms/. Then click **Apply**.
 4. In qBittorrent, go to **Settings** > **Connection** and untick **Use UPnP / NAT-PMP port forwarding**. Don't set the listening port: the script changes it itself.
 5. In qBittorrent, go to **Settings** > **WebUI** and tick **Bypass authentication for clients on localhost**. The script uses this to set the listening port.
 
